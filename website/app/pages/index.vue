@@ -3,8 +3,9 @@ import magicJson from '~/data/magic.json'
 import lorcanaJson from '~/data/lorcana.json'
 import riftboundJson from '~/data/riftbound.json'
 import pokemonJson from '~/data/pokemon.json'
+import fabJson from '~/data/fab.json'
 
-const manifests = [magicJson, lorcanaJson, riftboundJson, pokemonJson]
+const manifests = [magicJson, lorcanaJson, riftboundJson, pokemonJson, fabJson]
 </script>
 
 <template>

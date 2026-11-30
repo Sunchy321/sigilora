@@ -63,7 +63,19 @@ import '@sigilora/fonts/pokemon.css'
 }
 ```
 
-匹配的游戏文本会通过标准 `liga` 特性自动转换为彩色符号——例如 Magic 中的 `{W}{U}{B}{R}{G}`、Lorcana 中的 `{S}{W}{L}{I}`、符文战场中的 `[R][M]`，或宝可梦卡牌中的 `[G]`/`{G}`。
+以 Flesh and Blood 为例：
+
+```js
+import '@sigilora/fonts/fab.css'
+```
+
+```css
+.sigilora-fab {
+  font-family: 'Sigilora Fab', serif;
+}
+```
+
+匹配的游戏文本会通过标准 `liga` 特性自动转换为彩色符号——例如 Magic 中的 `{W}{U}{B}{R}{G}`、Lorcana 中的 `{S}{W}{L}{I}`、符文战场中的 `[R][M]`、宝可梦卡牌中的 `[G]`/`{G}`，或 Flesh and Blood 中的 `{r}{r}{p}`。
 
 ## 支持的游戏
 
@@ -71,6 +83,7 @@ import '@sigilora/fonts/pokemon.css'
 - **洛卡纳（Lorcana）** —— 导入 `@sigilora/fonts/lorcana.css`，字体族 `Sigilora Lorcana`。符号如 `{S}`、`{W}`、`{L}`、`{M}`、`{I}`、`{C}`、`{E}`……
 - **符文战场（Riftbound）** —— 导入 `@sigilora/fonts/riftbound.css`，字体族 `Sigilora Riftbound`。符号如 `[E]`、`[M]`、`[R]`、`[A]`、`[2]`……
 - **宝可梦卡牌（Pokémon TCG）** —— 导入 `@sigilora/fonts/pokemon.css`，字体族 `Sigilora Pokemon`。能量符号如 `[G]`、`[R]`、`[W]`、`[L]`、`[P]`、`[C]`……
+- **赤魂战纪（Flesh and Blood）** —— 导入 `@sigilora/fonts/fab.css`，字体族 `Sigilora Fab`。符号包括 `{d}`、`{i}`、`{h}`、`{p}`、`{r}`、`{c}`、`{t}`、`{u}`。
 
 ## 字体族
 

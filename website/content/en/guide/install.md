@@ -63,7 +63,19 @@ import '@sigilora/fonts/pokemon.css'
 }
 ```
 
-Matching game text is converted to color symbols automatically through the standard `liga` feature — for example `{W}{U}{B}{R}{G}` in Magic, `{S}{W}{L}{I}` in Lorcana, `[R][M]` in Riftbound, or `[G]`/`{G}` in Pokémon TCG.
+For Flesh and Blood:
+
+```js
+import '@sigilora/fonts/fab.css'
+```
+
+```css
+.sigilora-fab {
+  font-family: 'Sigilora Fab', serif;
+}
+```
+
+Matching game text is converted to color symbols automatically through the standard `liga` feature — for example `{W}{U}{B}{R}{G}` in Magic, `{S}{W}{L}{I}` in Lorcana, `[R][M]` in Riftbound, `[G]`/`{G}` in Pokémon TCG, or `{r}{r}{p}` in Flesh and Blood.
 
 ## Supported games
 
@@ -71,6 +83,7 @@ Matching game text is converted to color symbols automatically through the stand
 - **Lorcana** — import `@sigilora/fonts/lorcana.css`, font family `Sigilora Lorcana`. Symbols such as `{S}`, `{W}`, `{L}`, `{M}`, `{I}`, `{C}`, `{E}`…
 - **Riftbound** — import `@sigilora/fonts/riftbound.css`, font family `Sigilora Riftbound`. Symbols such as `[E]`, `[M]`, `[R]`, `[A]`, `[2]`…
 - **Pokémon TCG** — import `@sigilora/fonts/pokemon.css`, font family `Sigilora Pokemon`. Energy symbols such as `[G]`, `[R]`, `[W]`, `[L]`, `[P]`, `[C]`…
+- **Flesh and Blood** — import `@sigilora/fonts/fab.css`, font family `Sigilora Fab`. Symbols such as `{d}`, `{i}`, `{h}`, `{p}`, `{r}`, `{c}`, `{t}`, `{u}`.
 
 ## Font families
 

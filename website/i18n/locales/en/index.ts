@@ -30,6 +30,7 @@ export default {
       lorcana: '{\'Type text, e.g. Play this character for {3}{I}.\'}',
       riftbound: '{\'Type text, e.g. pay [R] to give a unit +2 [M] this turn.\'}',
       pokemon: '{\'Type text, e.g. Pikachu uses {L}{L} for Thunder and {C} for Quick Attack.\'}',
+      fab: '{\'Type text, e.g. Pay {r}{r} to use this ability. It gets +1{p} this turn.\'}',
     },
     copied: 'Copied',
   },
@@ -71,6 +72,13 @@ export default {
         '{\'This Darkness deck splashes [D][D] around a Psychic [P] core.\'}',
       ],
     },
+    fab: {
+      list: [
+        '{\'Pay {r}{r} to use this ability. It gets +1{p} this turn.\'}',
+        '{\'A hero has {i} intellect and {h} life; defend with cards that show {d}.\'}',
+        '{\'Tap {t} an item, untap {u} it at the start of your turn, or pay {c} to activate it.\'}',
+      ],
+    },
   },
   docs: {
     'not-found': 'Document not found.',
@@ -88,6 +96,7 @@ export default {
     lorcana: 'Lorcana',
     riftbound: 'Riftbound',
     pokemon: 'Pokémon TCG',
+    fab: 'Flesh and Blood',
   },
   'category-name': {
     'normal-mana': 'Mana',
@@ -158,5 +167,11 @@ export default {
     body: 'Body',
     order: 'Order',
     any: 'Any power',
+    defense: 'Defense',
+    intellect: 'Intellect',
+    life: 'Life',
+    power: 'Power',
+    resource: 'Resource',
+    chi: 'Chi',
   },
 }
