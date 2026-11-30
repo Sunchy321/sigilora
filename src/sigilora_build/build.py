@@ -45,17 +45,11 @@ INPUT_GLYPHS = {
 }
 
 
-def _liga_to_string(ligature: str) -> str | None:
-    if not ligature:
-        return None
-    names = []
-    for c in ligature:
-        if c in CHAR_NAME:
-            names.append(CHAR_NAME[c])
-        else:
-            code = ord(c)
-            names.append(f"uni{code:04X}" if code <= 0xFFFF else f"u{code:06X}")
-    return " ".join(names) or None
+def _input_glyph_name(char: str) -> str:
+    if char in CHAR_NAME:
+        return CHAR_NAME[char]
+    codepoint = ord(char)
+    return f"uni{codepoint:04X}" if codepoint <= 0xFFFF else f"u{codepoint:06X}"
 
 
 def _assign_codepoints(game: GameData, lite: bool):
@@ -129,14 +123,16 @@ def _add_features(font_file: Path, game: GameData, entries, lite: bool) -> None:
     cp_by_name = {(name, style): cp for name, style, cp in entries}
 
     liga_rules = []
+    input_glyphs = INPUT_GLYPHS.copy()
     for sym in game.symbols:
         if (sym.name, "default") not in cp_by_name:
             continue
         default_cp = cp_by_name[(sym.name, "default")]
         for lig in sym.ligature:
-            seq = _liga_to_string(lig)
-            if seq:
-                liga_rules.append((seq, f"uni{default_cp:04X}"))
+            names = [_input_glyph_name(char) for char in lig]
+            if names:
+                liga_rules.append((" ".join(names), f"uni{default_cp:04X}"))
+                input_glyphs.update((name, ord(char)) for name, char in zip(names, lig))
 
     fea = ["languagesystem DFLT dflt;", ""]
     if liga_rules:
@@ -167,7 +163,7 @@ def _add_features(font_file: Path, game: GameData, entries, lite: bool) -> None:
     fea_path.write_text("\n".join(fea), encoding="utf-8")
 
     font = TTFont(font_file)
-    for name, cp in INPUT_GLYPHS.items():
+    for name in input_glyphs:
         if name in font["glyf"].glyphs:
             continue
         g = Glyph()
@@ -178,7 +174,7 @@ def _add_features(font_file: Path, game: GameData, entries, lite: bool) -> None:
         order = font.getGlyphOrder()
         order.append(name)
         font.setGlyphOrder(order)
-    input_mapping = {cp: name for name, cp in INPUT_GLYPHS.items()}
+    input_mapping = {cp: name for name, cp in input_glyphs.items()}
     for table in font["cmap"].tables:
         if table.platformID == 0 or (table.platformID == 3 and table.platEncID in (1, 10)):
             for cp, name in input_mapping.items():

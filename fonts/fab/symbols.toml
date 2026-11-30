@@ -1,0 +1,47 @@
+[[symbols]]
+name = "defense"
+ligature = ["{d}"]
+category = "default"
+svg = { default = "icon_d.svg" }
+
+[[symbols]]
+name = "intellect"
+ligature = ["{i}"]
+category = "default"
+svg = { default = "icon_i.svg" }
+
+[[symbols]]
+name = "life"
+ligature = ["{h}"]
+category = "default"
+svg = { default = "icon_h.svg" }
+
+[[symbols]]
+name = "power"
+ligature = ["{p}"]
+category = "default"
+svg = { default = "icon_p.svg" }
+
+[[symbols]]
+name = "resource"
+ligature = ["{r}"]
+category = "default"
+svg = { default = "icon_r.svg" }
+
+[[symbols]]
+name = "chi"
+ligature = ["{c}"]
+category = "default"
+svg = { default = "icon_c.svg" }
+
+[[symbols]]
+name = "tap"
+ligature = ["{t}"]
+category = "default"
+svg = { default = "icon_t.svg" }
+
+[[symbols]]
+name = "untap"
+ligature = ["{u}"]
+category = "default"
+svg = { default = "icon_u.svg" }

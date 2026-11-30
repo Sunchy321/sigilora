@@ -1,12 +1,13 @@
 """Package consumer artifacts into packages/fonts/<game>/.
 
-Produces a single CSS declaring both @font-face entries, the WOFF2
-files, and a metadata JSON. Output is generated and gitignored.
+Produces CSS for both @font-face entries, WOFF2 files, metadata JSON,
+and per-game license notices. Output is generated and gitignored.
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
+from shutil import copyfile
 
 from .build import flavor_specs
 from .model import GameData
@@ -96,3 +97,6 @@ def package(game: GameData, build_dir: Path, out_dir: Path) -> None:
     (out_dir / f"{game.code}-symbols.json").write_text(
         json.dumps(symbols, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+
+    for notice in sorted(game.path.glob("LICENSES*.md")):
+        copyfile(notice, out_dir / notice.name)

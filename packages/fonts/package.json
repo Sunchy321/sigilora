@@ -9,7 +9,10 @@
   "license": "CC-BY-NC-4.0",
   "files": [
     "magic",
-    "lorcana"
+    "lorcana",
+    "riftbound",
+    "pokemon",
+    "fab"
   ],
   "sideEffects": [
     "*.css"
@@ -18,7 +21,13 @@
     "./magic.css": "./magic/magic.css",
     "./magic/*": "./magic/*",
     "./lorcana.css": "./lorcana/lorcana.css",
-    "./lorcana/*": "./lorcana/*"
+    "./lorcana/*": "./lorcana/*",
+    "./riftbound.css": "./riftbound/riftbound.css",
+    "./riftbound/*": "./riftbound/*",
+    "./pokemon.css": "./pokemon/pokemon.css",
+    "./pokemon/*": "./pokemon/*",
+    "./fab.css": "./fab/fab.css",
+    "./fab/*": "./fab/*"
   },
   "keywords": [
     "fonts",
