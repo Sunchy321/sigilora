@@ -7,9 +7,14 @@ description: Sigilora Pokemon（宝可梦卡牌）字体的版本历史与兼容
 
 **Sigilora Pokemon** 字体的版本历史与兼容性说明。
 
-Sigilora Pokemon 以全量 `Sigilora Pokemon`（default / orb / flat 三种样式）与精简版 `Sigilora Pokemon Lite`（仅默认样式）两个字体族发布。当前版本包含 11 个宝可梦卡牌基本能量符号，使用 COLRv1。每个能量通过标准 `liga` 特性，从能量单字母的方括号或花括号两种拼写之一转换——例如草属性为 `[G]` 与 `{G}`。字母沿用社区 EssentiarumTCG 约定（图标重建即提取自该字体）：C 无色、D 恶、F 斗、G 草、L 雷、M 钢、N 龙、P 超、R 火、W 水、Y 妖。
+Sigilora Pokemon 以全量 `Sigilora Pokemon`（default / orb / flat 三种样式）与精简版 `Sigilora Pokemon Lite`（仅默认样式）两个字体族发布。当前版本包含 11 个宝可梦卡牌基本能量符号，使用 COLRv1。每个能量通过标准 `liga` 特性，从能量单字母的方括号或花括号两种拼写之一转换——例如草属性为 `[G]` 与 `{G}`。字母沿用社区 EssentiarumTCG 约定：C 无色、D 恶、F 斗、G 草、L 雷、M 钢、N 龙、P 超、R 火、W 水、Y 妖。
 
 字体版本遵循 SemVer：**Major** 表示删除 ligature、改变既有文本映射或移除字形；**Minor** 表示新增符号或兼容别名；**Patch** 为视觉修正。
+
+## Sigilora Pokemon 0.4.0
+
+- 将全部 11 枚 `flat`（`ss02`）图标替换为[《朱／紫》官方规则书第 4 页](https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/rulebook/par_rulebook_en.pdf#page=4)能量类型标题旁的矢量图稿，保留规则书的轮廓、比例和配色。
+- COLRv0 兼容版的 `flat` 和 `orb`（`ss01`）都使用更新后的图稿。现有连字与样式集编号继续适用。
 
 ## Sigilora Pokemon 0.3.0
 

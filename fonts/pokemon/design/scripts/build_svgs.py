@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
-"""Build the three pokemon energy style sources under fonts/pokemon/raw/<style>/.
+"""Build the default and orb energy sources under fonts/pokemon/raw/<style>/.
 
-All three styles share ONE canonical symbol outline per type - the lowercase
-glyph that the EssentiarumTCG `[X]`/`{X}` ligatures render (assets/glyphs.json
-"sym_path"). They differ only in presentation:
+Both styles use the lowercase symbol outline from the EssentiarumTCG
+`[X]`/`{X}` ligatures (assets/glyphs.json "sym_path").
 
   default  - bare symbol, no disc, fill=currentColor (adapts to the text color)
   orb      - glossy energy ball (approved gradient + radial shading + gloss)
-  flat     - flat round badge: disc filled with the font's official base color
-             (glyphs.json "disc_color"), same symbol, same placement as orb
 
-orb and flat use an identical transform/scale so their discs and symbols are the
-same size; orb adds the shading/gloss layers that flat omits.
+The flat SVGs in raw/flat/ are sourced directly from the Scarlet & Violet
+rulebook.
 
 viewBox is "0 0 100 100" (disc radius 50), matching the project's SVG convention.
 raw/ is the long-term source; `sigilora normalize pokemon` produces svg/ from it.
@@ -196,9 +193,7 @@ def symbol_filter(shadow: tuple[float, float, float, str, float], uid: str) -> s
 def symbol_placement(t: str) -> tuple[dict, str]:
     """Shared canonical symbol (path, per-type scale, disc-relative transform).
 
-    The same glyph and transform are used by default/orb/flat so the three styles
-    stay shape-identical; orb and flat additionally end up the same size because
-    both place the symbol relative to the disc centre this way.
+    Default and orb use the same glyph and transform.
     """
     c = COLORS[t]
     glyph = GLYPHS[c["letter"]]
@@ -215,19 +210,6 @@ def default_svg(t: str) -> str:
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {VIEW:.0f} {VIEW:.0f}">
   <path d="{glyph['sym_path']}" transform="{sym_tf}" fill="currentColor"/>
-</svg>
-'''
-
-
-def flat_svg(t: str) -> str:
-    """Flat round badge: official disc colour (from the font) + plain symbol."""
-    c = COLORS[t]
-    glyph, sym_tf = symbol_placement(t)
-    return f'''<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {VIEW:.0f} {VIEW:.0f}">
-  <circle cx="50" cy="50" r="50" fill="{glyph['disc_color']}"/>
-  <path d="{glyph['sym_path']}" transform="{sym_tf}" fill="{c['symbol']}"/>
 </svg>
 '''
 
@@ -291,7 +273,7 @@ def build_svg(t: str) -> str:
 '''
 
 
-STYLES = {"default": default_svg, "orb": build_svg, "flat": flat_svg}
+STYLES = {"default": default_svg, "orb": build_svg}
 
 
 def main() -> None:
@@ -301,7 +283,7 @@ def main() -> None:
             target = RAW_DIR / style / f"{t.lower()}.svg"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(builder(t))
-        print(f"wrote raw/{{default,orb,flat}}/{t.lower()}.svg  scale={COLORS[t]['scale']}")
+        print(f"wrote raw/{{default,orb}}/{t.lower()}.svg  scale={COLORS[t]['scale']}")
 
 
 if __name__ == "__main__":
