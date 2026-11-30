@@ -2,6 +2,9 @@
 .DS_Store
 *.pem
 
+# local markdown task tracker
+.scratch/
+
 # dependencies
 node_modules
 

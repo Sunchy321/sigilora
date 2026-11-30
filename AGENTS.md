@@ -102,3 +102,17 @@ Use Conventional Commits, matching the current website repository's convention. 
 Use the most specific reasonable scope (e.g. `fonts/magic`, `website/game`, `website/docs`) rather than a broad generic scope.
 
 When the user asks to commit, create the commit directly without waiting for confirmation of the commit message, then show the message after it is created.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live as Markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Use the default triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Use a single `CONTEXT.md` and `docs/adr/` at the repository root. See `docs/agents/domain.md`.
