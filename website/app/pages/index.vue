@@ -5,7 +5,10 @@ import riftboundJson from '~/data/riftbound.json'
 import pokemonJson from '~/data/pokemon.json'
 import fabJson from '~/data/fab.json'
 
+const { t } = useI18n()
 const manifests = [magicJson, lorcanaJson, riftboundJson, pokemonJson, fabJson]
+
+useHead({ title: () => t('hero.title') })
 </script>
 
 <template>

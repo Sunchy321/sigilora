@@ -8,6 +8,8 @@ import fabJson from '~/data/fab.json'
 const { t } = useI18n()
 const manifests = [magicJson, lorcanaJson, riftboundJson, pokemonJson, fabJson]
 
+useHead({ title: () => t('games.title') })
+
 const columns = computed(() => [
   { accessorKey: 'family', header: t('games.family') },
   { accessorKey: 'file', header: 'File' },

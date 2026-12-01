@@ -37,6 +37,9 @@ const game = computed(() => (route.params.game as string) || 'magic')
 const manifest = computed(() => manifests[game.value]!)
 const symbols = computed(() => symbolSets[game.value]!)
 
+const gameName = computed(() => t(`game-name.${game.value}`))
+useHead({ title: () => manifest.value ? gameName.value : undefined })
+
 const family = computed(() => manifest.value.fonts[0]!.family)
 const code = computed(() => manifest.value.game)
 
@@ -75,7 +78,7 @@ const cssCode = computed(() => `.sigilora-${code.value} {\n  font-family: '${fam
 <template>
   <div class="container mx-auto px-4 py-12">
     <div class="flex flex-wrap items-center gap-3">
-      <h1 class="text-3xl font-bold">{{ $t(`game-name.${game}`) }}</h1>
+      <h1 class="text-3xl font-bold">{{ gameName }}</h1>
       <UBadge>{{ manifest['font-version'] }}</UBadge>
       <UBadge variant="soft">{{ manifest['colr-version'] }}</UBadge>
     </div>

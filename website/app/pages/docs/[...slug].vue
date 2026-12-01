@@ -6,10 +6,12 @@ const path = computed(() => `/${locale.value}/${slug.value || 'guide/install'}`)
 
 // Reactive key per path so client-side navigation between doc pages re-fetches;
 // a static key + watch hangs when the same [...slug] component is reused.
-const { data: doc, pending } = useAsyncData(
+const { data: doc, pending } = await useAsyncData(
   () => `doc-${path.value}`,
   () => queryCollection('content').path(path.value).first(),
 )
+
+useHead({ title: () => doc.value?.title ?? t('nav.docs') })
 
 const navSections = computed(() => [
   {
