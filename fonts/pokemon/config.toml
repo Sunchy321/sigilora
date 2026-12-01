@@ -1,6 +1,6 @@
 name = "Pokémon TCG"
 code = "pokemon"
-font-version = "0.4.0"
+font-version = "1.0.0"
 colr-version = "v1"
 
 # The Lite family carries only the default style (bare currentColor symbols),
@@ -12,8 +12,8 @@ lite-colr-version = "v0"
 name = "energy"
 
 # Styles: default (bare symbol in currentColor, for embedding in running text),
-# orb (glossy energy ball), flat (round badge from the Scarlet & Violet
-# rulebook). Default and orb share their symbol outlines.
+# orb (glossy energy ball reconstructed from the XY rulebook), flat (round
+# badge from the Scarlet & Violet rulebook).
 # Style order drives ssXX: orb -> ss01, flat -> ss02.
 [[styles]]
 name = "default"

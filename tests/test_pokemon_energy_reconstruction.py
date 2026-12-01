@@ -1,50 +1,63 @@
-import json
 from pathlib import Path
 import re
+from shutil import copy2
+import struct
+import subprocess
+import sys
+from xml.etree import ElementTree as ET
 
 
-ROOT = Path(__file__).parents[1] / "fonts" / "pokemon" / "design"
-TYPES = ["Grass", "Fire", "Water", "Lightning", "Psychic", "Fighting",
-         "Darkness", "Metal", "Fairy", "Dragon", "Colorless"]
+GAME = Path(__file__).parents[1] / "fonts" / "pokemon"
+NS = "{http://www.w3.org/2000/svg}"
 
 
-def test_energy_metadata_has_layered_gradient_parameters():
-    colors = json.loads((ROOT / "assets" / "colors.json").read_text())
-    assert set(colors) == set(TYPES)
-    for typ in TYPES:
-        data = colors[typ]
-        assert len(data["background"]) in (2, 3)
-        assert -180 <= data["background_angle"] <= 180
-        assert len(data["body_center"]) == 2
-        assert 0 < data["body_radius"] <= 1
-        assert data.get("color_gain", 1.08) >= 1
-        assert 0 < data.get("body_opacity", 0.28) <= 1
-        assert len(data["highlight_size"]) == 2
-        assert all(value > 0 for value in data["highlight_size"])
-        assert 0 <= data["highlight_angle"] < 360 or -360 < data["highlight_angle"] < 0
-        assert len(data["highlight_opacity"]) == 2
+def test_xy_references_cover_the_orb_symbols():
+    pngs = sorted((GAME / "design" / "assets" / "xy_rulebook_png").glob("*.png"))
+    orbs = {p.stem for p in (GAME / "raw" / "orb").glob("*.svg")}
+    assert len(pngs) == 11
+    assert {p.stem.lower() for p in pngs} == orbs
+    for png in pngs:
+        header = png.read_bytes()[:26]
+        assert header[:16] == b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+        assert struct.unpack(">IIBB", header[16:26]) == (42, 42, 8, 6)
 
 
-def test_generated_svgs_have_clipped_highlights_and_unique_ids():
-    for typ in TYPES:
-        svg = (ROOT / "svg" / f"{typ}.svg").read_text()
-        assert f'id="orbClip{typ}"' in svg
-        assert f'clip-path="url(#orbClip{typ})"' in svg
-        assert f'id="background{typ}"' in svg
-        assert f'id="body{typ}"' in svg
-        assert f'id="sheen{typ}"' in svg
-        assert f'id="sheenMask{typ}"' in svg
-        if typ == "Darkness":
-            assert re.search(r'<ellipse .+?fill="url\(#darknessHighlightDarkness\)"', svg)
-        else:
-            assert re.search(r'<path d=".+?" fill="#FFFFFF" opacity="', svg)
-        assert re.search(r'<path d=".+?" transform=".+?" fill="#[0-9A-Fa-f]{6}"', svg)
-        if typ != "Darkness":
-            assert re.search(r'<path d=".+?" transform=', svg)
+def test_orb_sources_use_self_contained_colrv1_artwork():
+    for path in sorted((GAME / "raw" / "orb").glob("*.svg")):
+        svg = ET.parse(path).getroot()
+        ids = [element.get("id") for element in svg.iter() if "id" in element.attrib]
+        refs = re.findall(r"url\(#([^)]+)\)", path.read_text())
+        assert len(ids) == len(set(ids))
+        assert refs and set(refs) <= set(ids)
+        assert svg.find(f".//{NS}radialGradient[@id='specular']") is not None
+        assert all(svg.find(f".//{NS}{name}") is None for name in ("filter", "mask", "image"))
 
 
-def test_highlights_share_upper_left_light_source():
-    colors = json.loads((ROOT / "assets" / "colors.json").read_text())
-    assert {tuple(data["sheen_rel"]) for data in colors.values()} == {(-0.44, -0.44)}
-    assert {tuple(data["highlight_size"]) for data in colors.values()} == {(14, 18)}
-    assert {data["highlight_angle"] for data in colors.values()} == {30}
+def test_default_generator_preserves_the_other_style_sources(tmp_path):
+    scripts = tmp_path / "design" / "scripts"
+    scripts.mkdir(parents=True)
+    script = scripts / "build_svgs.py"
+    copy2(GAME / "design" / "scripts" / script.name, script)
+    flat = tmp_path / "raw" / "flat"
+    flat.mkdir(parents=True)
+    for svg in (GAME / "raw" / "flat").glob("*.svg"):
+        copy2(svg, flat)
+    orb = tmp_path / "raw" / "orb"
+    orb.mkdir()
+    copy2(GAME / "raw" / "orb" / "grass.svg", orb)
+    subprocess.run([sys.executable, str(script)], check=True, capture_output=True)
+    defaults = list((tmp_path / "raw" / "default").glob("*.svg"))
+    assert len(defaults) == 11
+    for path in defaults:
+        assert path.read_bytes() == (GAME / "raw" / "default" / path.name).read_bytes()
+        badge = ET.parse(flat / path.name).getroot()
+        symbol = ET.parse(path).getroot()
+        assert symbol.get("viewBox") == badge.get("viewBox")
+        badge_art, symbol_art = (svg.find(f"{NS}g") for svg in (badge, symbol))
+        assert symbol_art.attrib == badge_art.attrib
+        assert len(symbol_art) == len(badge_art) - 1
+        for old_path, new_path in zip(list(badge_art)[1:], symbol_art, strict=True):
+            assert new_path.attrib == {**old_path.attrib, "fill": "currentColor"}
+    assert list(orb.iterdir()) == [orb / "grass.svg"]
+    assert (orb / "grass.svg").read_bytes() == (GAME / "raw" / "orb" / "grass.svg").read_bytes()
+    assert all(svg.read_bytes() == (GAME / "raw" / "flat" / svg.name).read_bytes() for svg in flat.glob("*.svg"))

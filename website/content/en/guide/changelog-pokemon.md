@@ -11,6 +11,12 @@ Sigilora Pokemon ships as the full `Sigilora Pokemon` family (default, orb, and 
 
 Font versions follow SemVer: a **Major** bump removes ligatures, changes existing text mappings, or removes glyphs; a **Minor** bump adds symbols or compatible aliases; a **Patch** is a visual fix.
 
+## Sigilora Pokemon 1.0.0
+
+- Reconstruct all 11 `orb` (`ss01`) icons as COLRv1 artwork based on [page 4 of the official XY rulebook](https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/rulebook/xy1-rulebook-en.pdf#page=4), including curved highlights and type-specific shading.
+- Use the `flat` style's symbol paths and placement for `default`, including in the Lite family. The bare symbols follow the text color.
+- The COLRv0 fallback continues to render `orb` using the `flat` artwork. Ligatures and stylistic set assignments carry over.
+
 ## Sigilora Pokemon 0.4.0
 
 - Replace all 11 `flat` (`ss02`) icons with the vector artwork beside the Energy Types headings on [page 4 of the official Scarlet & Violet rulebook](https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/rulebook/par_rulebook_en.pdf#page=4), preserving the rulebook's outlines, proportions, and colors.
@@ -24,8 +30,8 @@ Font versions follow SemVer: a **Major** bump removes ligatures, changes existin
 
 ## Sigilora Pokemon 0.2.0
 
-- Add two new styles per energy: `orb` (`ss01`, the glossy energy ball) and `flat` (`ss02`, a flat round badge filled with the font's official disc color).
-- Change the `default` style to the bare energy symbol in the text color (`currentColor`, with no outer disc) for embedding in running text. The default, orb, and flat styles share one outline per energy, taken from the glyph its `[X]`/`{X}` spelling renders.
+- Add two styles per energy: `orb` (`ss01`, the glossy energy ball) and `flat` (`ss02`, a flat round badge).
+- Change the `default` style to a bare energy symbol in the text color (`currentColor`) for inline use.
 
 ## Sigilora Pokemon 0.1.0
 

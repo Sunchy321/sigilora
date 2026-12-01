@@ -11,6 +11,12 @@ Sigilora Pokemon 以全量 `Sigilora Pokemon`（default / orb / flat 三种样�
 
 字体版本遵循 SemVer：**Major** 表示删除 ligature、改变既有文本映射或移除字形；**Minor** 表示新增符号或兼容别名；**Patch** 为视觉修正。
 
+## Sigilora Pokemon 1.0.0
+
+- 以 [XY 官方规则书第 4 页](https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/rulebook/xy1-rulebook-en.pdf#page=4)为参照，将全部 11 枚 `orb`（`ss01`）图标重建为 COLRv1 图稿，复现弧形高光和各属性特有的明暗层次。
+- `default` 改用 `flat` 的内符号轮廓和位置，Lite 版同步更新。裸符号仍随文字颜色显示。
+- COLRv0 兼容版的 `orb` 继续使用 `flat` 图稿。现有连字和样式集编号沿用。
+
 ## Sigilora Pokemon 0.4.0
 
 - 将全部 11 枚 `flat`（`ss02`）图标替换为[《朱／紫》官方规则书第 4 页](https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/rulebook/par_rulebook_en.pdf#page=4)能量类型标题旁的矢量图稿，保留规则书的轮廓、比例和配色。
@@ -24,8 +30,8 @@ Sigilora Pokemon 以全量 `Sigilora Pokemon`（default / orb / flat 三种样�
 
 ## Sigilora Pokemon 0.2.0
 
-- 为每个能量新增两种样式：`orb`（`ss01`，带光泽的能量球）与 `flat`（`ss02`，平面圆徽，盘面填充字体官方基色）。
-- `default` 样式改为无外圆的裸能量符号、随文字颜色（`currentColor`），便于行内嵌入。default / orb / flat 共享同一能量轮廓（取自其 `[X]`/`{X}` 拼写渲染的字形）。
+- 为每个能量新增两种样式：`orb`（`ss01`，带光泽的能量球）与 `flat`（`ss02`，平面圆徽）。
+- `default` 样式改为随文字颜色（`currentColor`）的裸符号，便于行内嵌入。
 
 ## Sigilora Pokemon 0.1.0
 
