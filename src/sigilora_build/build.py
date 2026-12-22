@@ -13,6 +13,7 @@ import tempfile
 from pathlib import Path
 
 from fontTools.feaLib.builder import addOpenTypeFeatures
+from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._g_l_y_f import Glyph
 
@@ -43,6 +44,30 @@ INPUT_GLYPHS = {
     "plus": 0x002B, "hyphen": 0x002D,
     **{chr(cp): cp for cp in range(0x41, 0x5B)},
 }
+
+
+# Ordinary input symbols remain readable when dlig is disabled. Coordinates
+# use a 1000-unit em, centered at the same height as the staged mark SVGs.
+_PLAIN_SYMBOLS = {
+    "☆": [(0, 390), (99, 122), (390, 107), (162, -71), (241, -350),
+          (0, -190), (-241, -350), (-162, -71), (-390, 107), (-99, 122)],
+    "◇": [(0, 390), (340, 0), (0, -390), (-340, 0)],
+}
+
+
+def _input_outline(cp: int, upem: int):
+    points = _PLAIN_SYMBOLS.get(chr(cp))
+    if not points:
+        return Glyph(), (0, 0)
+    pen = TTGlyphPen(None)
+    scale = upem / 1000
+    center = max(x for x, _ in points) + 50
+    for factor, contour in ((1, points), (0.78, reversed(points))):
+        for i, (x, y) in enumerate(contour):
+            point = (round((center + factor * x) * scale), round((350 + factor * y) * scale))
+            (pen.lineTo if i else pen.moveTo)(point)
+        pen.closePath()
+    return pen.glyph(), (round(2 * center * scale), round(50 * scale))
 
 
 def _input_glyph_name(char: str) -> str:
@@ -167,14 +192,17 @@ def _add_features(font_file: Path, game: GameData, entries, lite: bool) -> None:
     fea_path.write_text("\n".join(fea), encoding="utf-8")
 
     font = TTFont(font_file)
+    # nanoemoji defaults to Version 1.000 regardless of the source version.
+    if game.code == "pokemon":
+        for record in font["name"].names:
+            if record.nameID == 5:
+                record.string = f"Version {game.font_version}".encode(record.getEncoding())
     for name in input_glyphs:
         if name in font["glyf"].glyphs:
             continue
-        g = Glyph()
-        g.numberOfContours = 0
-        g.xMin = g.yMin = g.xMax = g.yMax = 0
-        font["glyf"].glyphs[name] = g
-        font["hmtx"].metrics[name] = (0, 0)
+        glyph, metrics = _input_outline(input_glyphs[name], font["head"].unitsPerEm)
+        font["glyf"].glyphs[name] = glyph
+        font["hmtx"].metrics[name] = metrics
         order = font.getGlyphOrder()
         order.append(name)
         font.setGlyphOrder(order)

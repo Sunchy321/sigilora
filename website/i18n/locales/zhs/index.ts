@@ -26,7 +26,7 @@ export default {
     full: '全量',
     lite: 'Lite',
     pokemonDlig: '原文标志 (dlig)',
-    pokemonHint: '开启原文标志，试试 Pikachu V-UNION 或皮卡丘ex。带括号的标志和能量始终可用。',
+    pokemonHint: '开启原文标志，试试皮卡丘ex、喷火龙☆ δ 或基拉祈◇。带括号的标志和能量始终可用。',
     placeholder: {
       magic: '{\'输入文本，例如 {W}{U}{R} Lightning Bolt 造成 {3} 点伤害。\'}',
       lorcana: '{\'输入文本，例如 支付 {3}{I} 打出此角色。\'}',
@@ -70,6 +70,7 @@ export default {
     pokemon: {
       list: [
         '{\'皮卡丘{V-UNION} · 烈空坐{EX} · 皮卡丘{ex}\'}',
+        '{\'喷火龙{☆} δ · 基拉祈{◇}\'}',
         '{\'贴上 {G} 能量，进化成需 {G}{C}{C} 的草属性打手。\'}',
         '{\'皮卡丘的雷属性招式要 {L}{L}，电光一闪只需 {C}。\'}',
         '{\'这副恶属性套牌里外挂了超属性 [P] 能量。\'}',
@@ -124,6 +125,8 @@ export default {
     orb: '完整彩色',
   },
   'symbol-name': {
+    'gold-star': '金星',
+    'prism-star': '棱柱之星',
     white: '白',
     blue: '蓝',
     black: '黑',

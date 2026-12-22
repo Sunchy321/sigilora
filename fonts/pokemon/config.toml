@@ -1,6 +1,6 @@
 name = "Pokémon TCG"
 code = "pokemon"
-font-version = "1.1.0"
+font-version = "1.2.0"
 colr-version = "v1"
 
 # The Lite family carries only the default style,

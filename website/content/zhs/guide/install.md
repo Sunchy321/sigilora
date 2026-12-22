@@ -79,12 +79,14 @@ import '@sigilora/fonts/fab.css'
 
 ## 宝可梦卡名与能量
 
-在[宝可梦试排区](/game/pokemon)打开「原文标志 (dlig)」，输入 `Pikachu V-UNION`。拖选渲染后的卡名并复制，得到的仍是 `Pikachu V-UNION`。1.1.0 目前仅供本地评估，尚未发布。
+在[宝可梦试排区](/game/pokemon)打开「原文标志 (dlig)」，输入 `Pikachu V-UNION`。拖选渲染后的卡名并复制，得到的仍是 `Pikachu V-UNION`。1.2.0 目前仅供本地评估，尚未发布。
 
 网页接入时，只把标志本身放进开启 `dlig` 的行内元素。卡名里的外部空格与连字符留在普通文本中。
 
 ```html
 Pikachu <span class="mark title">V-UNION</span>
+Charizard <span class="mark title">☆</span> δ
+ダークライ<span class="mark title">◇</span>
 Mewtwo-<span class="mark title">EX</span>
 皮卡丘<span class="mark">ex</span>
 <span class="mark flat">ACE SPEC</span>
@@ -104,6 +106,7 @@ Mewtwo-<span class="mark title">EX</span>
 .energy { display: inline-block; }
 ```
 
+- 金星可写作 `{☆}` 或 `{STAR}`，棱柱之星可写作 `{◇}` 或 `{PRISMSTAR}`。使用原文时，只对卡片标志开启 `dlig`。`◇ Draw cards…` 中表示选项的菱形应沿用正文字体。
 - `dlig` 默认关闭。按[标志清单](/docs/guide/changelog-pokemon)精确匹配大小写和标点。`TAG TEAM` 和 `ACE SPEC` 中间使用一个普通空格，`LV.X` 使用英文句点。
 - 字体不会判断词界。普通词和未标记的正文应保留原字体，否则可能触发局部替换或出现空白。试排区的开关只演示拼写匹配，实际卡文由调用方判断语义。
 - 标准连字 `liga` 支持 `{V-UNION}` 等标记，复制时保留括号。紧邻汉字时可用 `inline-block` 包裹完整标记。能量用 `{W}`，旧写法 `[W]` 仍可用。

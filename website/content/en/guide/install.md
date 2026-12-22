@@ -79,12 +79,14 @@ Matching game text is converted to color symbols automatically through the stand
 
 ## Pokémon card names and energy
 
-In the [Pokémon playground](/game/pokemon), enable “Plain-text marks (dlig)” and type `Pikachu V-UNION`. Select and copy the rendered name to get the original `Pikachu V-UNION`. Version 1.1.0 is an unpublished build for local evaluation.
+In the [Pokémon playground](/game/pokemon), enable “Plain-text marks (dlig)” and type `Pikachu V-UNION`. Select and copy the rendered name to get the original `Pikachu V-UNION`. Version 1.2.0 is an unpublished build for local evaluation.
 
 On your page, enable `dlig` only on the mark itself. Keep any spaces or hyphens outside the mark in the surrounding text.
 
 ```html
 Pikachu <span class="mark title">V-UNION</span>
+Charizard <span class="mark title">☆</span> δ
+ダークライ<span class="mark title">◇</span>
 Mewtwo-<span class="mark title">EX</span>
 皮卡丘<span class="mark">ex</span>
 <span class="mark flat">ACE SPEC</span>
@@ -104,6 +106,7 @@ Mewtwo-<span class="mark title">EX</span>
 .energy { display: inline-block; }
 ```
 
+- Use `{☆}` or `{STAR}` for Gold Star and `{◇}` or `{PRISMSTAR}` for Prism Star. For plain text, enable `dlig` only on the card mark. Leave an option bullet such as `◇ Draw cards…` in the surrounding text font.
 - `dlig` is off by default. Match the case and punctuation in the [mark list](/docs/guide/changelog-pokemon). Use one ordinary space in `TAG TEAM` and `ACE SPEC`, and an ASCII period in `LV.X`.
 - The font has no word-boundary logic. Keep ordinary words in your text font to avoid partial replacements or blank characters. The playground matches spelling. Your application decides which terms in a sentence represent marks.
 - Standard ligatures (`liga`) accept `{V-UNION}` and retain the braces when copied. Wrap a braced token in an `inline-block` next to CJK text. Use `{W}` for energy. The older `[W]` spelling still works.

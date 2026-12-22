@@ -28,7 +28,11 @@ def test_orb_sources_use_self_contained_colrv1_artwork():
         ids = [element.get("id") for element in svg.iter() if "id" in element.attrib]
         refs = re.findall(r"url\(#([^)]+)\)", path.read_text())
         assert len(ids) == len(set(ids))
-        assert refs and set(refs) <= set(ids)
+        assert set(refs) <= set(ids)
+        if path.name == "mark-gold-star.svg":
+            assert svg.find(f".//{NS}path").get("fill") == "#EAC835"
+        else:
+            assert refs
         if not path.name.startswith("mark-"):
             assert svg.find(f".//{NS}radialGradient[@id='specular']") is not None
         assert all(svg.find(f".//{NS}{name}") is None for name in ("filter", "mask", "image"))

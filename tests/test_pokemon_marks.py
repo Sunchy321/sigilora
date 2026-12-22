@@ -39,6 +39,7 @@ def binaries(tmp_path_factory):
 @pytest.mark.parametrize("fmt", ["ttf", "woff2"])
 def test_pokemon_styles(binaries, version, fmt):
     font = TTFont(binaries[1 - version][fmt])
+    assert font["name"].getDebugName(5) == f"Version {load_game(GAME).font_version}"
     assert font["COLR"].version == version
     assert font["CPAL"].palettes
     stream = BytesIO()
@@ -82,3 +83,32 @@ def test_pokemon_styles(binaries, version, fmt):
                      "Victini", "Calyrex", "Pokédex", "V-create", "{Water}", "{Lightning}",
                      "{Ex}", "{VSTAR", "{TAG  TEAM}", "{LVX}", "{V–UNION}"):
             assert shape(text, features) == shape(text, {"liga": False})
+
+        # Both aliases must be consumed before single-character dlig lookups.
+        stars = []
+        for index, (char, alias) in enumerate((("☆", "STAR"), ("◇", "PRISMSTAR")), 23):
+            mark = font.getGlyphID(cmap[0xE000 + 3 * index + style])
+            stars.append(mark)
+            assert font["hmtx"][cmap[ord(char)]][0] > 0
+            assert font["glyf"][cmap[ord(char)]].numberOfContours == 2
+            plain = font.getGlyphID(cmap[ord(char)])
+            for liga in (False, True):
+                settings = {**features, "liga": liga}
+                assert shape(char, settings) == [plain]
+                assert shape(char, {**settings, "dlig": True}) == [mark]
+                assert shape(alias, {**settings, "dlig": True}) == [
+                    font.getGlyphID(cmap[ord(c)]) for c in alias
+                ]
+            for token in ("{" + char + "}", "{" + alias + "}"):
+                assert shape(token, {}) == [font.getGlyphID(cmap[0xE000 + 3 * index])]
+                assert shape(token, features) == [mark]
+                assert shape(token, both) == [mark]
+                assert shape(token, {"liga": False, "dlig": False}) == [
+                    font.getGlyphID(cmap[ord(c)]) for c in token
+                ]
+        assert shape("{☆}{STAR}{◇}{PRISMSTAR}", both) == [g for g in stars for _ in range(2)]
+        assert shape("☆◇", both) == stars
+        assert shape("☆VSTAR◇", both) == [stars[0], expected["VSTAR"], stars[1]]
+        assert shape("{G}{R}{W}", both) == [expected[c] for c in "GRW"]
+        for char in "★✩◆♦♢δ":
+            assert ord(char) not in cmap

@@ -26,7 +26,7 @@ export default {
     full: 'Full',
     lite: 'Lite',
     pokemonDlig: 'Plain-text marks (dlig)',
-    pokemonHint: 'Enable plain-text marks to try Pikachu V-UNION or Mewtwo-EX. Braced marks and energy codes work with either setting.',
+    pokemonHint: 'Enable plain-text marks to try Pikachu V-UNION, Charizard ☆ δ or Jirachi ◇. Braced marks and energy codes work with either setting.',
     placeholder: {
       magic: '{\'Type text, e.g. {W}{U}{R} Lightning Bolt deals {3} damage.\'}',
       lorcana: '{\'Type text, e.g. Play this character for {3}{I}.\'}',
@@ -70,6 +70,7 @@ export default {
     pokemon: {
       list: [
         '{\'Pikachu {V-UNION} · Mewtwo-{EX} · Lucario {LV.X}\'}',
+        '{\'Charizard {☆} δ · Jirachi {◇}\'}',
         '{\'Attach a {G} Energy, then evolve into a Grass attacker for {G}{C}{C}.\'}',
         '{\'Pikachu uses {L}{L} for Thunder and {C} for Quick Attack.\'}',
         '{\'This Darkness deck splashes [D][D] around a Psychic [P] core.\'}',
@@ -124,6 +125,8 @@ export default {
     orb: 'Full color',
   },
   'symbol-name': {
+    'gold-star': 'Gold Star',
+    'prism-star': 'Prism Star',
     white: 'White',
     blue: 'Blue',
     black: 'Black',

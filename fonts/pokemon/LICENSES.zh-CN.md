@@ -32,3 +32,14 @@
   再分发或用于商业项目须取得许可。下载页提及非商业 Creative Commons 许可，
   未明确授予本衍生字体所需权利。字形轮廓和宝可梦原始美术的改编、嵌入与分发权
   尚未核实。本字体不声明为 OFL，权利核实前请勿发布 SVG 或字体文件。
+
+## 3. 金星与棱柱之星（1.2.0）
+
+- 六份 `raw/{default,orb,flat}/mark-{gold,prism}-star.svg` 改编自
+  EssentiarumTCG v1-SVG.otf 中 Star 与 Prism Star 的轮廓和配色
+  （字形编号 107、94，署名和条款见第 2 节）。调整了缩放和对齐，
+  正文采用前景色，扁平棱柱使用分段色带。
+- 核对了 Espeon（POP5 16/17）、Charizard（EX Dragon Frontiers 100/101）、
+  Jirachi（Celestial Storm 97/168）和达克莱伊（日版 SM5S 031/066）。
+  Giovanni’s Scheme（BREAKthrough 162/162）使用普通选项菱形。
+- **仅供本地评估。** 沿用第 2 节限制，不声明 OFL，未确认发布、嵌入或再分发许可。

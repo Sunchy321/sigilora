@@ -17,3 +17,15 @@ test('preserve card names, regular words, punctuation and energy inputs', () => 
   expect(parts.filter(p => p.feature === 'dlig').map(p => p.text)).toEqual(['V-UNION', 'V-UNION', 'ex', 'EX'])
   expect(parts.filter(p => p.feature === 'liga').map(p => p.text)).toEqual(['{W}', '{W}', '[L]', '{C}'])
 })
+
+test('star aliases require braces and plain symbols respect the dlig switch', () => {
+  const text = 'Charizard☆ δ ダークライ◇ Jirachi◇ ☆◇ STAR PRISMSTAR VSTAR ★◆'
+  expect(splitSymbolText(text)).toEqual([{ text }])
+  const parts = splitSymbolText(text, true)
+  expect(parts.map(p => p.text).join('')).toBe(text)
+  expect(parts.filter(p => p.feature === 'dlig').map(p => p.text)).toEqual(['☆', '◇', '◇', '☆', '◇', 'VSTAR'])
+  for (const enabled of [false, true]) {
+    const tokens = ['{☆}', '{STAR}', '{◇}', '{PRISMSTAR}']
+    expect(splitSymbolText(tokens.join(''), enabled)).toEqual(tokens.map(text => ({ text, feature: 'liga' })))
+  }
+})

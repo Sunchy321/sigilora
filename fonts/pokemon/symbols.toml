@@ -164,3 +164,17 @@ ligature = "{ACE SPEC}"
 dlig = "ACE SPEC"
 category = "mark"
 svg = { default = "mark-ace-spec.svg", orb = "mark-ace-spec.svg", flat = "mark-ace-spec.svg" }
+
+[[symbols]]
+name = "gold-star"
+ligature = ["{☆}", "{STAR}"]
+dlig = "☆"
+category = "mark"
+svg = { default = "mark-gold-star.svg", orb = "mark-gold-star.svg", flat = "mark-gold-star.svg" }
+
+[[symbols]]
+name = "prism-star"
+ligature = ["{◇}", "{PRISMSTAR}"]
+dlig = "◇"
+category = "mark"
+svg = { default = "mark-prism-star.svg", orb = "mark-prism-star.svg", flat = "mark-prism-star.svg" }

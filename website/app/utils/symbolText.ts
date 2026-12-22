@@ -4,13 +4,16 @@ import pokemonSymbols from '../data/pokemon-symbols.json'
 // ordinary Latin words intact, while allowing a mark beside CJK text.
 const marks = pokemonSymbols
   .filter(s => s.category === 'mark')
-  .map(s => s.ligature[0]!.slice(1, -1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+  .map(s => s.ligature[0]!.slice(1, -1))
   .sort((a, b) => b.length - a.length)
+  .map(text => {
+    // A symbol can touch a Latin card name without becoming part of a word.
+    if (/^\p{So}$/u.test(text)) return text
+    const word = text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    return String.raw`(?<![\p{Script=Latin}\p{M}\d_])${word}(?![\p{Script=Latin}\p{M}\d_-])`
+  })
 const explicit = /\{[^}]+\}|\[[^\]]+\]/g
-const withMarks = new RegExp(
-  explicit.source + String.raw`|(?<![\p{Script=Latin}\p{M}\d_])(?<mark>${marks.join('|')})(?![\p{Script=Latin}\p{M}\d_-])`,
-  'gu',
-)
+const withMarks = new RegExp(explicit.source + `|(?<mark>${marks.join('|')})`, 'gu')
 
 export function splitSymbolText(text: string, pokemonDlig = false) {
   const parts: { text: string; feature?: 'liga' | 'dlig' }[] = []

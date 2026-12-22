@@ -13,7 +13,7 @@ Sigilora fonts store their color glyphs as COLR (v0 or v1 depending on the game)
 
 Games that ship COLRv1 — the full Pokémon TCG and Riftbound families, and Riftbound Lite — therefore also ship a matching COLRv0 fallback flavor: the same glyphs, ligatures, and font version, with colors encoded as flat fills and `currentColor`. The game CSS serves this fallback automatically — on an engine without COLRv1 you get the v0 flavor, and where COLRv1 works you get the full v1 flavor. There is nothing to configure.
 
-Pokémon TCG Lite uses COLRv0 for its default style. Energy symbols and eight inline marks follow the text color. The other four marks use flat colors.
+Pokémon TCG Lite uses COLRv0 for its default style. Energy symbols and ten inline marks follow the text color. The other four marks use flat colors.
 
 In a v0 flavor the effects that need COLRv1 degrade by design:
 
