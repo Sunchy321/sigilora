@@ -9,7 +9,20 @@ description: Sigilora Pokemon（宝可梦卡牌）字体的版本历史与兼容
 
 Sigilora Pokemon 以全量 `Sigilora Pokemon`（default / orb / flat 三种样式）与精简版 `Sigilora Pokemon Lite`（仅默认样式）两个字体族发布。当前版本包含 11 个宝可梦卡牌基本能量符号，使用 COLRv1。每个能量通过标准 `liga` 特性，从能量单字母的方括号或花括号两种拼写之一转换——例如草属性为 `[G]` 与 `{G}`。字母沿用社区 EssentiarumTCG 约定：C 无色、D 恶、F 斗、G 草、L 雷、M 钢、N 龙、P 超、R 火、W 水、Y 妖。
 
+1.1.0 在上述能量符号之外新增了 12 个卡片标志。两个字体族都支持用标准连字 `liga` 渲染 `{V-UNION}`。如果希望复制卡名时保留原文，可只对标志片段开启默认关闭的可选连字 `dlig`，直接输入 `V-UNION`。能量仍需使用方括号或花括号。
+
+全量版的 `orb`（`ss01`）显示光泽能量球和完整彩色标志，`flat`（`ss02`）显示扁平彩色图形。全量版的 COLRv0 兼容字体用扁平图形替代 `orb`，Lite 版直接以 COLRv0 构建。
+
 字体版本遵循 SemVer：**Major** 表示删除 ligature、改变既有文本映射或移除字形；**Minor** 表示新增符号或兼容别名；**Patch** 为视觉修正。
+
+## Sigilora Pokemon 1.1.0
+
+- 新增 8 个正文标志 `EX`、`ex`、`GX`、`TAG TEAM`、`V`、`VMAX`、`VSTAR`、`V-UNION`。默认跟随文字颜色。卡名标志 `BREAK`、`LEGEND`、`LV.X` 和独立标志 `ACE SPEC` 默认使用扁平彩色。
+- 12 个标志都支持花括号输入，如 `{V-UNION}`。开启可选连字 `dlig` 后，也能直接使用原文 `V-UNION`。两种输入都支持 `ss01` 和 `ss02`。
+- 保留 22 种能量输入和原有样式。裸字母 `W` 不会变成水能量。
+- 仅供本地评估，尚未发布。部分轮廓改编自 EssentiarumTCG，再分发许可尚未核实。
+
+查看[网页用法](/docs/guide/install)或[试排卡名](/game/pokemon)。
 
 ## Sigilora Pokemon 1.0.0
 

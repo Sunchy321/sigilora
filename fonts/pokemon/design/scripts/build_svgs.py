@@ -29,7 +29,7 @@ def default_svg(source: Path) -> str:
 def main() -> None:
     sources = [FLAT_DIR / f"{name.lower()}.svg" for name in sys.argv[1:]]
     if not sources:
-        sources = sorted(FLAT_DIR.glob("*.svg"))
+        sources = sorted(p for p in FLAT_DIR.glob("*.svg") if not p.name.startswith("mark-"))
     DEFAULT_DIR.mkdir(parents=True, exist_ok=True)
     for source in sources:
         target = DEFAULT_DIR / source.name

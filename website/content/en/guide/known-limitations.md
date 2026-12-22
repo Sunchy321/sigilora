@@ -13,14 +13,18 @@ Sigilora fonts store their color glyphs as COLR (v0 or v1 depending on the game)
 
 Games that ship COLRv1 — the full Pokémon TCG and Riftbound families, and Riftbound Lite — therefore also ship a matching COLRv0 fallback flavor: the same glyphs, ligatures, and font version, with colors encoded as flat fills and `currentColor`. The game CSS serves this fallback automatically — on an engine without COLRv1 you get the v0 flavor, and where COLRv1 works you get the full v1 flavor. There is nothing to configure.
 
-Pokémon TCG Lite is the exception: it carries only the bare `currentColor` default style, which needs no COLRv1, so it is built as a single COLRv0 font and needs no fallback.
+Pokémon TCG Lite uses COLRv0 for its default style. Energy symbols and eight inline marks follow the text color. The other four marks use flat colors.
 
 In a v0 flavor the effects that need COLRv1 degrade by design:
 
-- Pokémon `orb` (`ss01`, the glossy energy ball) is drawn from the `flat` style's art, so it renders as the flat badge. The default text-color bare symbol and the flat badges are unaffected.
+- Pokémon uses the flat artwork from `ss02` for both energy balls and card marks in `ss01`. The default style is unchanged.
 - Riftbound `[A]` any-power rainbow renders as a single text-color (`currentColor`) rune. Domain runes, numbers, and the inverted style are unaffected.
 
 The consequence: on Safari and other v0-only contexts — such as native Apple apps that render text through CoreText — glossy energy balls and the Riftbound rainbow appear as their flat/text-color equivalents instead of blank space.
+
+## Selecting Pokémon marks
+
+In Edge on macOS, dragging across `V-UNION` can copy the entire mark or a substring such as `V-UN` or `ION`. Selection boundaries may vary by app. The plain-text marks have not yet been tested in Safari, Firefox or mobile browsers. Braced inputs keep their braces when copied.
 
 ## Ligatures with a hyphen followed by a letter (WebKit)
 

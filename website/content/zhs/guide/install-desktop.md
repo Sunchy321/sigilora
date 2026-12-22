@@ -13,4 +13,6 @@ description: 在桌面系统安装 Sigilora 字体。
 
 对于 COLRv1 字体族——宝可梦卡牌与符文战场的全量字体，以及符文战场 Lite——归档中还包含一份 `… V0` TTF：同一字体以 COLRv0 编码。常规使用安装标准字体族即可；仅当应用在不支持 COLRv1 的上下文（如内嵌 WebKit webview）中渲染文本时，才需要安装 `… V0` 字体族。宝可梦卡牌 Lite 本身已是 COLRv0 字体，因此没有 `V0` 变体。
 
+在支持 OpenType 的应用中试用宝可梦 1.1.0 时，选中卡名中的 `V-UNION`，应用 `Sigilora Pokemon` 并开启「自由连字」（`dlig`）。若应用没有这个选项，可使用标准连字 `{V-UNION}`。
+
 见 [安装](/docs/guide/install) 了解 Web 用法。

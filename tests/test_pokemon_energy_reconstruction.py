@@ -13,7 +13,7 @@ NS = "{http://www.w3.org/2000/svg}"
 
 def test_xy_references_cover_the_orb_symbols():
     pngs = sorted((GAME / "design" / "assets" / "xy_rulebook_png").glob("*.png"))
-    orbs = {p.stem for p in (GAME / "raw" / "orb").glob("*.svg")}
+    orbs = {p.stem for p in (GAME / "raw" / "orb").glob("*.svg") if not p.name.startswith("mark-")}
     assert len(pngs) == 11
     assert {p.stem.lower() for p in pngs} == orbs
     for png in pngs:
@@ -29,7 +29,8 @@ def test_orb_sources_use_self_contained_colrv1_artwork():
         refs = re.findall(r"url\(#([^)]+)\)", path.read_text())
         assert len(ids) == len(set(ids))
         assert refs and set(refs) <= set(ids)
-        assert svg.find(f".//{NS}radialGradient[@id='specular']") is not None
+        if not path.name.startswith("mark-"):
+            assert svg.find(f".//{NS}radialGradient[@id='specular']") is not None
         assert all(svg.find(f".//{NS}{name}") is None for name in ("filter", "mask", "image"))
 
 

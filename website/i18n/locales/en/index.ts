@@ -25,6 +25,8 @@ export default {
     subtitle: 'Type game text and watch it become color symbols.',
     full: 'Full',
     lite: 'Lite',
+    pokemonDlig: 'Plain-text marks (dlig)',
+    pokemonHint: 'Enable plain-text marks to try Pikachu V-UNION or Mewtwo-EX. Braced marks and energy codes work with either setting.',
     placeholder: {
       magic: '{\'Type text, e.g. {W}{U}{R} Lightning Bolt deals {3} damage.\'}',
       lorcana: '{\'Type text, e.g. Play this character for {3}{I}.\'}',
@@ -67,6 +69,7 @@ export default {
     },
     pokemon: {
       list: [
+        '{\'Pikachu {V-UNION} · Mewtwo-{EX} · Lucario {LV.X}\'}',
         '{\'Attach a {G} Energy, then evolve into a Grass attacker for {G}{C}{C}.\'}',
         '{\'Pikachu uses {L}{L} for Thunder and {C} for Quick Attack.\'}',
         '{\'This Darkness deck splashes [D][D] around a Psychic [P] core.\'}',
@@ -110,6 +113,7 @@ export default {
     symbol: 'Symbols',
     domain: 'Domains',
     number: 'Numbers',
+    mark: 'Card marks',
     energy: 'Energy',
   },
   'style-name': {
@@ -117,7 +121,7 @@ export default {
     shadow: 'Shadow',
     flat: 'Flat',
     inverted: 'Inverted',
-    orb: 'Orb',
+    orb: 'Full color',
   },
   'symbol-name': {
     white: 'White',

@@ -1,4 +1,4 @@
-"""Font build: nanoemoji base font + liga/salt/ssXX features.
+"""Font build: nanoemoji base font + liga/dlig/ssXX features.
 
 Faithfully ports the predecessor build pipeline: assign Private Use Area
 codepoints to every (symbol, style) glyph, stage the normalized SVGs,
@@ -122,25 +122,29 @@ def _run_nanoemoji(family: str, svgs: list[str], output_file: Path, nanoemoji: s
 def _add_features(font_file: Path, game: GameData, entries, lite: bool) -> None:
     cp_by_name = {(name, style): cp for name, style, cp in entries}
 
-    liga_rules = []
     input_glyphs = INPUT_GLYPHS.copy()
-    for sym in game.symbols:
-        if (sym.name, "default") not in cp_by_name:
-            continue
-        default_cp = cp_by_name[(sym.name, "default")]
-        for lig in sym.ligature:
-            names = [_input_glyph_name(char) for char in lig]
-            if names:
-                liga_rules.append((" ".join(names), f"uni{default_cp:04X}"))
-                input_glyphs.update((name, ord(char)) for name, char in zip(names, lig))
-
     fea = ["languagesystem DFLT dflt;", ""]
-    if liga_rules:
-        fea.append("feature liga {")
-        for seq, glyph in liga_rules:
-            fea.append(f"  sub {seq} by {glyph};")
-        fea.append("} liga;")
-        fea.append("")
+    # GSUB lookup order matters. Consume explicit markers before bare text,
+    # and multi-character sequences (including LV.X) before single letters.
+    for feature in ("liga", "dlig"):
+        rules = []
+        for sym in game.symbols:
+            default_cp = cp_by_name.get((sym.name, "default"))
+            if default_cp is None:
+                continue
+            inputs = sym.ligature if feature == "liga" else [sym.dlig]
+            for text in inputs:
+                if not text:
+                    continue
+                names = [_input_glyph_name(char) for char in text]
+                input_glyphs.update((name, ord(char)) for name, char in zip(names, text))
+                rules.append((names, default_cp))
+        if rules:
+            fea.append(f"feature {feature} {{")
+            for names, cp in sorted(rules, key=lambda rule: len(rule[0]) == 1):
+                fea.append(f"  sub {' '.join(names)} by uni{cp:04X};")
+            fea.extend([f"}} {feature};", ""])
+
     if not lite:
         for style in game.style_order:
             if style == "default":

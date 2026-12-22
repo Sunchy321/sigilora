@@ -3,7 +3,7 @@ defineOptions({ name: 'Playground' })
 
 // Embedded in a per-game page: the game and the active style (variant) come
 // from the page (the style is switched by the page's own selector), so the
-// playground only offers font size and the full/lite family choice.
+// playground offers font size, full/lite selection and the optional Pokémon dlig feature.
 const props = defineProps<{
   game: string
   activeStyle?: string
@@ -14,6 +14,7 @@ const props = defineProps<{
 const input = ref(props.seed ?? '')
 const family = ref<'full' | 'lite'>('full')
 const fontSize = ref(24)
+const pokemonDlig = ref(false)
 
 const gameLabel = computed(() => props.game.charAt(0).toUpperCase() + props.game.slice(1))
 const fontFamily = computed(() => (family.value === 'full' ? `Sigilora ${gameLabel.value}` : `Sigilora ${gameLabel.value} Lite`))
@@ -33,6 +34,7 @@ const resolvedStyle = computed(() => (family.value === 'lite' ? 'default' : (pro
           {{ $t('playground.lite') }}
         </UButton>
       </UButtonGroup>
+      <USwitch v-if="game === 'pokemon'" v-model="pokemonDlig" :label="$t('playground.pokemonDlig')" />
       <div class="flex items-center gap-2">
         <UIcon name="i-lucide-type" class="size-4 text-muted" />
         <USlider v-model="fontSize" :min="12" :max="72" class="w-32" />
@@ -40,10 +42,10 @@ const resolvedStyle = computed(() => (family.value === 'lite' ? 'default' : (pro
       </div>
     </div>
     <div
-      class="rounded-xl border border-default bg-elevated p-6 leading-relaxed"
+      class="overflow-x-auto rounded-xl border border-default bg-elevated p-6 leading-relaxed"
       :style="{ fontSize: `${fontSize}px` }"
     >
-      <SymbolText :text="input" :family="fontFamily" :active-style="resolvedStyle" :has-inverted="invertable" />
+      <SymbolText :text="input" :family="fontFamily" :active-style="resolvedStyle" :has-inverted="invertable" :pokemon-dlig="game === 'pokemon' && pokemonDlig" />
     </div>
   </div>
 </template>

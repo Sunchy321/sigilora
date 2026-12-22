@@ -1,34 +1,30 @@
 <script setup lang="ts">
 defineOptions({ name: 'SymbolText' })
 
-const props = defineProps<{ text: string; family?: string; activeStyle?: string; hasInverted?: boolean }>()
+const props = defineProps<{
+  text: string
+  family?: string
+  activeStyle?: string
+  hasInverted?: boolean
+  pokemonDlig?: boolean
+}>()
 
-const glyphStyle = computed(() => {
-  const style: Record<string, string> = {
-    fontFamily: `'${props.family ?? 'Sigilora Magic'}'`,
-    display: 'inline-block',
-    lineHeight: '1',
-    whiteSpace: 'nowrap',
-  }
-  return style
-})
-
-const parts = computed(() => {
-  const tokens = props.text.split(/(\{[^}]+\}|\[[^\]]+\])/g)
-  return tokens.filter((t) => t !== '')
-})
+const parts = computed(() => splitSymbolText(props.text, props.pokemonDlig))
 </script>
 
 <template>
   <span>
     <template v-for="(part, i) in parts" :key="i">
       <span
-        v-if="/^(\{[^}]+\}|\[[^\]]+\])$/.test(part)"
-        :style="glyphStyle"
+        v-if="part.feature"
+        :style="{ fontFamily: `'${family ?? 'Sigilora Magic'}'` }"
+        class="whitespace-nowrap"
+        :class="part.feature === 'dlig' ? 'normal-case' : 'inline-block leading-none'"
         :data-sigilora-style="activeStyle"
         :data-sigilora-invertable="hasInverted || undefined"
-      >{{ part }}</span>
-      <template v-else>{{ part }}</template>
+        :data-sigilora-dlig="part.feature === 'dlig' || undefined"
+      >{{ part.text }}</span>
+      <template v-else>{{ part.text }}</template>
     </template>
   </span>
 </template>

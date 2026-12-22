@@ -15,6 +15,7 @@ class Symbol:
     compose: dict[str, dict] = field(default_factory=dict)
     overflow: bool = False
     flat_foreground: bool = False
+    dlig: str | None = None
 
 
 @dataclass
@@ -83,6 +84,7 @@ def _load_symbols(toml_syms: list[dict]) -> list[Symbol]:
             Symbol(
                 name=s["name"],
                 ligature=lig,
+                dlig=s.get("dlig"),
                 category=s["category"],
                 svg=dict(s["svg"]),
                 compose={k: dict(v) for k, v in s.get("compose", {}).items()},

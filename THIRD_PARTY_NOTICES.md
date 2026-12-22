@@ -64,3 +64,14 @@ for details.
 
 Riftbound and League of Legends are trademarks of Riot Games. This
 project is not affiliated with, endorsed by, or sponsored by Riot Games.
+
+## Pokémon TCG energy symbols and card marks
+
+Energy artwork is based on the official XY and Scarlet & Violet rulebooks.
+Eleven card marks adapt outlines from [EssentiarumTCG v1.00](https://pokemonaaah.net/art/fonts/)
+by Philippe Van Lieu (Nick15). ACE SPEC was drawn from Prime Catcher.
+The Pokémon artwork belongs to its respective rights holders.
+
+The 1.1.0 build is for local evaluation only. Redistribution permission has
+not been verified and no OFL grant is claimed. See
+[fonts/pokemon/LICENSES.md](fonts/pokemon/LICENSES.md) for sources and restrictions.

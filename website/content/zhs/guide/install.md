@@ -77,6 +77,37 @@ import '@sigilora/fonts/fab.css'
 
 匹配的游戏文本会通过标准 `liga` 特性自动转换为彩色符号——例如 Magic 中的 `{W}{U}{B}{R}{G}`、Lorcana 中的 `{S}{W}{L}{I}`、符文战场中的 `[R][M]`、宝可梦卡牌中的 `[G]`/`{G}`，或 Flesh and Blood 中的 `{r}{r}{p}`。
 
+## 宝可梦卡名与能量
+
+在[宝可梦试排区](/game/pokemon)打开「原文标志 (dlig)」，输入 `Pikachu V-UNION`。拖选渲染后的卡名并复制，得到的仍是 `Pikachu V-UNION`。1.1.0 目前仅供本地评估，尚未发布。
+
+网页接入时，只把标志本身放进开启 `dlig` 的行内元素。卡名里的外部空格与连字符留在普通文本中。
+
+```html
+Pikachu <span class="mark title">V-UNION</span>
+Mewtwo-<span class="mark title">EX</span>
+皮卡丘<span class="mark">ex</span>
+<span class="mark flat">ACE SPEC</span>
+<span class="energy">{W}{W}</span>
+```
+
+```css
+.mark, .energy {
+  font: normal 1em 'Sigilora Pokemon', sans-serif;
+  white-space: nowrap;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.mark { font-feature-settings: 'dlig' 1; }
+.mark.title { font-feature-settings: 'dlig' 1, 'ss01' 1; }
+.mark.flat { font-feature-settings: 'dlig' 1, 'ss02' 1; }
+.energy { display: inline-block; }
+```
+
+- `dlig` 默认关闭。按[标志清单](/docs/guide/changelog-pokemon)精确匹配大小写和标点。`TAG TEAM` 和 `ACE SPEC` 中间使用一个普通空格，`LV.X` 使用英文句点。
+- 字体不会判断词界。普通词和未标记的正文应保留原字体，否则可能触发局部替换或出现空白。试排区的开关只演示拼写匹配，实际卡文由调用方判断语义。
+- 标准连字 `liga` 支持 `{V-UNION}` 等标记，复制时保留括号。紧邻汉字时可用 `inline-block` 包裹完整标记。能量用 `{W}`，旧写法 `[W]` 仍可用。
+
 ## 支持的游戏
 
 - **万智牌（Magic: The Gathering）** —— 导入 `@sigilora/fonts/magic.css`，字体族 `Sigilora Magic`。符号如 `{W}`、`{U}`、`{B}`、`{R}`、`{G}`、`{T}`、`[+1]`……
@@ -89,7 +120,7 @@ import '@sigilora/fonts/fab.css'
 
 每个游戏提供两个字体族：
 
-- **Sigilora <Game>** —— 全量字体。Magic 另有阴影与扁平样式，用 `font-feature-settings: 'ss01'`（阴影）或 `'ss02'`（扁平）切换；符文战场另有反色样式，用 `'ss01'` 切换。宝可梦卡牌另有能量球（orb）与扁平样式，用 `'ss01'`（能量球）或 `'ss02'`（扁平）切换；其默认样式为随文字颜色的裸能量符号。
+- **Sigilora <Game>** —— 全量字体。Magic 另有阴影与扁平样式，用 `font-feature-settings: 'ss01'`（阴影）或 `'ss02'`（扁平）切换；符文战场另有反色样式，用 `'ss01'` 切换。宝可梦卡牌的 `ss01` 显示光泽能量球和完整彩色标志，`ss02` 显示扁平版。
 - **Sigilora <Game> Lite** —— 仅默认样式，体积更小。
 
 宝可梦卡牌与符文战场的全量字体，以及符文战场 Lite，使用 COLRv1。它们的 CSS 也会向不支持 COLRv1 的引擎（如 Safari）提供 COLRv0 回退 flavor，需要 COLRv1 的效果（光泽能量球、符文战场 `[A]` 彩虹）在这些引擎上自动降级为平涂或文字色。宝可梦卡牌 Lite 直接以 COLRv0 构建，无需回退即可在任何引擎渲染。无需任何操作。

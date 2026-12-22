@@ -25,6 +25,8 @@ export default {
     subtitle: '输入游戏文本，实时预览彩色符号。',
     full: '全量',
     lite: 'Lite',
+    pokemonDlig: '原文标志 (dlig)',
+    pokemonHint: '开启原文标志，试试 Pikachu V-UNION 或皮卡丘ex。带括号的标志和能量始终可用。',
     placeholder: {
       magic: '{\'输入文本，例如 {W}{U}{R} Lightning Bolt 造成 {3} 点伤害。\'}',
       lorcana: '{\'输入文本，例如 支付 {3}{I} 打出此角色。\'}',
@@ -67,6 +69,7 @@ export default {
     },
     pokemon: {
       list: [
+        '{\'皮卡丘{V-UNION} · 烈空坐{EX} · 皮卡丘{ex}\'}',
         '{\'贴上 {G} 能量，进化成需 {G}{C}{C} 的草属性打手。\'}',
         '{\'皮卡丘的雷属性招式要 {L}{L}，电光一闪只需 {C}。\'}',
         '{\'这副恶属性套牌里外挂了超属性 [P] 能量。\'}',
@@ -110,6 +113,7 @@ export default {
     symbol: '符号',
     domain: '符文特性',
     number: '数字',
+    mark: '卡片标志',
     energy: '能量',
   },
   'style-name': {
@@ -117,7 +121,7 @@ export default {
     shadow: '阴影',
     flat: '扁平',
     inverted: '反色',
-    orb: '能量球',
+    orb: '完整彩色',
   },
   'symbol-name': {
     white: '白',

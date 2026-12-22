@@ -9,7 +9,20 @@ Version history and compatibility notes for the **Sigilora Pokemon** font.
 
 Sigilora Pokemon ships as the full `Sigilora Pokemon` family (default, orb, and flat styles) and the lite `Sigilora Pokemon Lite` family (the default style only). The current release covers the 11 Pokémon TCG basic energy symbols using COLRv1. Each energy converts through the standard `liga` feature from both a bracket and a brace spelling of the energy's single letter — `[G]` and `{G}` for Grass, for example. The letters follow the community EssentiarumTCG convention: C colorless, D darkness, F fighting, G grass, L lightning, M metal, N dragon, P psychic, R fire, W water, Y fairy.
 
+Version 1.1.0 adds 12 card marks alongside the energy symbols. Both families render `{V-UNION}` through standard ligatures (`liga`). To preserve the original card name when copying, type `V-UNION` and enable discretionary ligatures (`dlig`) only on that part of the name. This feature is off by default. Energy codes still require brackets or braces.
+
+In the full family, `orb` (`ss01`) displays glossy energy balls and full-color marks, while `flat` (`ss02`) displays flat artwork. The COLRv0 fallback uses flat artwork for `orb` as well. Lite is built directly as COLRv0.
+
 Font versions follow SemVer: a **Major** bump removes ligatures, changes existing text mappings, or removes glyphs; a **Minor** bump adds symbols or compatible aliases; a **Patch** is a visual fix.
+
+## Sigilora Pokemon 1.1.0
+
+- Eight inline marks follow the text color by default. They are `EX`, `ex`, `GX`, `TAG TEAM`, `V`, `VMAX`, `VSTAR` and `V-UNION`. The title marks `BREAK`, `LEGEND`, `LV.X` and the standalone `ACE SPEC` mark default to flat color.
+- All 12 marks accept braces, as in `{V-UNION}`. Enable discretionary ligatures (`dlig`) to render the original text `V-UNION`. Both inputs support `ss01` and `ss02`.
+- All 22 energy inputs and their styles still work. A bare `W` never becomes Water Energy.
+- This unpublished build is for local evaluation only. Permission to redistribute the outlines adapted from EssentiarumTCG remains unverified.
+
+See [web usage](/docs/guide/install) or [try a card name](/game/pokemon).
 
 ## Sigilora Pokemon 1.0.0
 

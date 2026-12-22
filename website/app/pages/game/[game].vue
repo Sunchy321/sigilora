@@ -59,7 +59,7 @@ const htmlSamples: Record<string, { sym: string; plain: string }> = {
   magic: { sym: '{W}{U}{R}', plain: 'Lightning Bolt' },
   lorcana: { sym: '{S}{W}', plain: 'A character' },
   riftbound: { sym: '[R][M]', plain: 'Fury unit' },
-  pokemon: { sym: '[G][R][W]', plain: 'a fully charged Grass board' },
+  pokemon: { sym: '{L}{C}', plain: 'Pikachu V-UNION' },
   fab: { sym: '{r}{p}', plain: 'an attack action' },
 }
 // Short distinct sample to seed the playground (the curated lines already show
@@ -69,10 +69,24 @@ const seedSample = computed(() => {
   return `${s.sym} ${s.plain}`
 })
 const htmlCode = computed(() => {
+  if (game.value === 'pokemon') {
+    return `<link rel="stylesheet" href="/fonts/pokemon/pokemon.css">
+Pikachu <span class="mark">V-UNION</span>
+<span class="energy">{L}{C}</span>`
+  }
   const s = htmlSamples[game.value] ?? { sym: '', plain: '' }
   return `<link rel="stylesheet" href="https://cdn.example.com/@sigilora/fonts/${code.value}.css">\n<i class="sigilora-${code.value}">${s.sym}</i> ${s.plain}`
 })
-const cssCode = computed(() => `.sigilora-${code.value} {\n  font-family: '${family.value}', serif;\n}`)
+const cssCode = computed(() => game.value === 'pokemon'
+  ? `.mark, .energy {
+  font-family: 'Sigilora Pokemon', sans-serif;
+  white-space: nowrap;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.mark { font-feature-settings: 'dlig' 1; }
+.energy { display: inline-block; }`
+  : `.sigilora-${code.value} {\n  font-family: '${family.value}', serif;\n}`)
 </script>
 
 <template>
@@ -99,8 +113,8 @@ const cssCode = computed(() => `.sigilora-${code.value} {\n  font-family: '${fam
 
     <section class="mt-10 flex flex-col gap-4">
       <h2 class="text-xl font-semibold">{{ $t('playground.title') }}</h2>
-      <p class="text-muted">{{ $t('playground.subtitle') }}</p>
-      <Playground :game="game" :active-style="activeStyle" :invertable="hasInverted" :seed="seedSample" />
+      <p class="text-muted">{{ $t(game === 'pokemon' ? 'playground.pokemonHint' : 'playground.subtitle') }}</p>
+      <Playground :key="game" :game="game" :active-style="activeStyle" :invertable="hasInverted" :seed="seedSample" />
     </section>
 
     <section class="mt-10 flex flex-col gap-4">

@@ -1,9 +1,9 @@
 name = "Pokémon TCG"
 code = "pokemon"
-font-version = "1.0.0"
+font-version = "1.1.0"
 colr-version = "v1"
 
-# The Lite family carries only the default style (bare currentColor symbols),
+# The Lite family carries only the default style,
 # which is fully COLRv0-expressible. Unlike the full family it is therefore
 # built as COLRv0 directly — it needs neither COLRv1 nor a fallback flavor.
 lite-colr-version = "v0"
@@ -11,7 +11,12 @@ lite-colr-version = "v0"
 [[categories]]
 name = "energy"
 
-# Styles: default (bare symbol in currentColor, for embedding in running text),
+[[categories]]
+name = "mark"
+
+# Marks use default for inline text (flat for the four display-only marks),
+# orb for full logos and flat for solid colors.
+# Energy styles: default (bare symbol in currentColor, for embedding in running text),
 # orb (glossy energy ball reconstructed from the XY rulebook), flat (round
 # badge from the Scarlet & Violet rulebook).
 # Style order drives ssXX: orb -> ss01, flat -> ss02.
@@ -30,7 +35,7 @@ name = "flat"
 # fallback flavor built from this same source: identical glyphs and version,
 # colour encoding downgraded to COLRv0. orb's glossy gradient cannot be
 # expressed in v0, so in the fallback flavor the orb style draws flat's art
-# (the same flat disc); default (bare currentColor symbol) and flat are v0
+# for energies and marks alike. Default and flat are v0
 # as-is.
 [colr-fallback]
 style-art = { orb = "flat" }

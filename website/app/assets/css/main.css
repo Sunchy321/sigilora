@@ -20,3 +20,7 @@
 html.dark [data-sigilora-invertable] {
   font-feature-settings: 'liga', 'ss01';
 }
+[data-sigilora-dlig] {
+  font-variant-ligatures: discretionary-ligatures;
+  letter-spacing: normal;
+}

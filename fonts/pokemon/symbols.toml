@@ -1,4 +1,4 @@
-# Pokémon TCG energy symbol font mappings.
+# Pokémon TCG symbol font mappings.
 # Each energy converts through the standard liga feature from both a bracket
 # ([G]) and brace ({G}) representation of the energy type's single letter.
 # The letters follow the community EssentiarumTCG convention: C colorless,
@@ -80,3 +80,87 @@ name = "colorless"
 ligature = ["[C]", "{C}"]
 category = "energy"
 svg = { default = "colorless.svg", orb = "colorless.svg", flat = "colorless.svg" }
+
+[[symbols]]
+name = "ex-upper"
+ligature = "{EX}"
+dlig = "EX"
+category = "mark"
+svg = { default = "mark-ex-upper.svg", orb = "mark-ex-upper.svg", flat = "mark-ex-upper.svg" }
+
+[[symbols]]
+name = "ex-lower"
+ligature = "{ex}"
+dlig = "ex"
+category = "mark"
+svg = { default = "mark-ex-lower.svg", orb = "mark-ex-lower.svg", flat = "mark-ex-lower.svg" }
+
+[[symbols]]
+name = "gx"
+ligature = "{GX}"
+dlig = "GX"
+category = "mark"
+svg = { default = "mark-gx.svg", orb = "mark-gx.svg", flat = "mark-gx.svg" }
+
+[[symbols]]
+name = "tag-team"
+ligature = "{TAG TEAM}"
+dlig = "TAG TEAM"
+category = "mark"
+svg = { default = "mark-tag-team.svg", orb = "mark-tag-team.svg", flat = "mark-tag-team.svg" }
+
+[[symbols]]
+name = "v"
+ligature = "{V}"
+dlig = "V"
+category = "mark"
+svg = { default = "mark-v.svg", orb = "mark-v.svg", flat = "mark-v.svg" }
+
+[[symbols]]
+name = "vmax"
+ligature = "{VMAX}"
+dlig = "VMAX"
+category = "mark"
+svg = { default = "mark-vmax.svg", orb = "mark-vmax.svg", flat = "mark-vmax.svg" }
+
+[[symbols]]
+name = "vstar"
+ligature = "{VSTAR}"
+dlig = "VSTAR"
+category = "mark"
+svg = { default = "mark-vstar.svg", orb = "mark-vstar.svg", flat = "mark-vstar.svg" }
+
+[[symbols]]
+name = "v-union"
+ligature = "{V-UNION}"
+dlig = "V-UNION"
+category = "mark"
+svg = { default = "mark-v-union.svg", orb = "mark-v-union.svg", flat = "mark-v-union.svg" }
+
+[[symbols]]
+name = "break"
+ligature = "{BREAK}"
+dlig = "BREAK"
+category = "mark"
+svg = { default = "mark-break.svg", orb = "mark-break.svg", flat = "mark-break.svg" }
+
+[[symbols]]
+name = "legend"
+ligature = "{LEGEND}"
+dlig = "LEGEND"
+category = "mark"
+svg = { default = "mark-legend.svg", orb = "mark-legend.svg", flat = "mark-legend.svg" }
+
+[[symbols]]
+name = "lv-x"
+ligature = "{LV.X}"
+dlig = "LV.X"
+category = "mark"
+svg = { default = "mark-lv-x.svg", orb = "mark-lv-x.svg", flat = "mark-lv-x.svg" }
+
+[[symbols]]
+name = "ace-spec"
+ligature = "{ACE SPEC}"
+dlig = "ACE SPEC"
+category = "mark"
+svg = { default = "mark-ace-spec.svg", orb = "mark-ace-spec.svg", flat = "mark-ace-spec.svg" }

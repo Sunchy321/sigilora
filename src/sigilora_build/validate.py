@@ -47,11 +47,14 @@ def check_shaping(game: GameData, font: TTFont, ttf: Path, lite: bool) -> None:
         if expected is None:
             failed.append((sym.name, f"codepoint not in cmap: 0x{cp_for[(sym.name, 'default')]:04X}"))
             continue
-        for lig in sym.ligature:
+        inputs = [(lig, False) for lig in sym.ligature]
+        if sym.dlig:
+            inputs.append((sym.dlig, True))
+        for lig, discretionary in inputs:
             buf = hb.Buffer()
             buf.add_str(lig)
             buf.guess_segment_properties()
-            hb.shape(hbfont, buf, {"liga": True, "kern": False})
+            hb.shape(hbfont, buf, {"liga": True, "dlig": discretionary, "kern": False})
             ids = [info.codepoint for info in buf.glyph_infos]
             names = [glyph_order[i] for i in ids if i < len(glyph_order)]
             if names != [expected]:
@@ -65,6 +68,7 @@ def check_mappings(game: GameData) -> None:
     names = [s.name for s in game.symbols]
     dup_names = {n for n in names if names.count(n) > 1}
     ligs = [l for s in game.symbols for l in s.ligature]
+    ligs.extend(s.dlig for s in game.symbols if s.dlig)
     dup_ligs = {l for l in ligs if ligs.count(l) > 1}
     missing_svg = []
     unreferenced = []
