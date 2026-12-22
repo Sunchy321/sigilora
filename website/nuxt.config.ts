@@ -24,6 +24,7 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'en' },
       link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'stylesheet', href: '/fonts/magic/magic.css' },
         { rel: 'stylesheet', href: '/fonts/lorcana/lorcana.css' },
         { rel: 'stylesheet', href: '/fonts/riftbound/riftbound.css' },

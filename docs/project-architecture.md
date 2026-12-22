@@ -174,8 +174,8 @@ The npm package version and the font version are independent of each other.
 The npm package version only describes the release container and the public interface:
 
 - Major: incompatible changes to export paths or public machine interfaces
-- Minor: a new game font
-- Patch: an update to any existing font artifact
+- Minor: a new game font, or an existing font's Major or Minor version advance
+- Patch: an existing font's Patch version advance, or changes that do not advance any font version
 
 Each game font maintains an independent SemVer in its OpenType metadata and its own metadata:
 

@@ -49,7 +49,7 @@ Fixed responsibilities (do not change):
 - All game fonts ship in a single npm package; each game has its own CSS, WOFF2, and metadata entry.
 - The npm package contains only consumer artifacts, type declarations, and license information — no SVG sources, Python build code, or test code.
 - Two-layer versioning:
-  - npm package version: Major = incompatible export-path or public machine-interface changes; Minor = a new game font; Patch = an update to any existing font artifact.
+  - npm package version: Major = incompatible export-path or public machine-interface changes; Minor = a new game font or an existing font's Major/Minor version advance; Patch = an existing font's Patch version advance or changes that do not advance any font version.
   - Font SemVer: Major = removed ligatures, changed existing mappings, or removed glyphs; Minor = new symbols, ligatures, or compatible aliases; Patch = visual fixes that do not change mappings, outline optimization, or metadata fixes.
   - A font Major upgrade does not require the npm package to upgrade Major in sync; consumers judge compatibility through font metadata.
 

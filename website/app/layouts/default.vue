@@ -10,7 +10,10 @@ function toggleDark() {
   <div class="flex min-h-dvh flex-col">
     <header class="border-b border-default">
       <div class="container mx-auto flex items-center justify-between px-4 py-3">
-        <NuxtLink to="/" class="text-lg font-bold">Sigilora</NuxtLink>
+        <NuxtLink to="/" class="flex items-center gap-2 text-lg font-bold">
+          <img src="/favicon.svg" alt="" width="24" height="24">
+          Sigilora
+        </NuxtLink>
         <nav class="flex items-center gap-4">
           <NuxtLink to="/game" class="hover:text-primary">{{ $t('nav.games') }}</NuxtLink>
           <NuxtLink to="/docs/guide/install" class="hover:text-primary">{{ $t('nav.docs') }}</NuxtLink>
